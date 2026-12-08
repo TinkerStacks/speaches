@@ -13,9 +13,9 @@
 - Dynamic model loading / offloading. Just specify which model you want to use in the request and it will be loaded automatically. It will then be unloaded after a period of inactivity.
 - Text-to-Speech via `kokoro`(Ranked #1 in the [TTS Arena](https://huggingface.co/spaces/Pendrokar/TTS-Spaces-Arena)) and `piper` models.
 - GPU and CPU support.
-- [Deployable via Docker Compose / Docker](https://speaches.ai/installation/)
-- [Realtime API](https://speaches.ai/usage/realtime-api)
-- [Highly configurable](https://speaches.ai/configuration/)
+- [Deployable via Docker Compose / Docker](https://tinkerstacks.github.io/speaches/installation/)
+- [Realtime API](https://tinkerstacks.github.io/speaches/usage/realtime-api)
+- [Highly configurable](https://tinkerstacks.github.io/speaches/configuration/)
 
 Please create an issue if you find a bug, have a question, or a feature suggestion.
 
