@@ -17,6 +17,7 @@ from speaches.config import Config, WhisperConfig
 from speaches.dependencies import get_config
 from speaches.main import create_app
 
+logger = logging.getLogger(__name__)
 DISABLE_LOGGERS = ["multipart.multipart", "faster_whisper"]
 OPENAI_BASE_URL = "https://api.openai.com/v1"
 # TODO: figure out a way to initialize the config without parsing environment variables, as those may interfere with the tests
@@ -142,6 +143,10 @@ async def dynamic_openai_client(
 @pytest_asyncio.fixture()
 async def pull_model_without_cleanup(request: pytest.FixtureRequest, aclient: AsyncClient) -> None:
     res = await aclient.post(f"/v1/models/{request.param}")
+    if res.status_code == 401:
+        reason = f"model '{request.param}' requires authentication (set HF_TOKEN with access to the gated repository)"
+        logger.warning(f"Skipping tests: {reason}")
+        pytest.skip(reason)
     res.raise_for_status()
 
 
