@@ -3,11 +3,13 @@ import logging
 import os
 from typing import Literal
 
+import httpx
 from openai.types.realtime.realtime_client_event import RealtimeClientEvent
 from openai.types.realtime.realtime_server_event import RealtimeServerEvent
 from pydantic import BaseModel, Secret
 import pytest
 
+from speaches.config import Config
 from speaches.logger import setup_logger
 
 RealtimeEvent = RealtimeServerEvent | RealtimeClientEvent
@@ -105,8 +107,33 @@ def _resolve_endpoint(name: str) -> EndpointConfig:
     raise ValueError(f"Unknown external endpoint: {name}")
 
 
+def _chat_model_unavailable_reason(model_id: str) -> str | None:
+    config = Config()
+    base_url = config.chat_completion_base_url.rstrip("/")
+    headers = {"Authorization": f"Bearer {config.chat_completion_api_key.get_secret_value()}"}
+    try:
+        response = httpx.get(f"{base_url}/models/{model_id}", headers=headers, timeout=5.0)
+    except httpx.HTTPError as e:
+        return f"chat completion backend {base_url} is unreachable: {type(e).__name__}"
+    if response.status_code == 404:
+        return f"model '{model_id}' not found at chat completion backend {base_url}"
+    return None
+
+
+@pytest.fixture(scope="session")
+def speaches_chat_model_skip_reason(speaches_server: EndpointConfig) -> str | None:
+    reason = _chat_model_unavailable_reason(speaches_server.realtime_model_id)
+    if reason is not None:
+        logger.warning(f"Skipping speaches realtime conversation tests: {reason}")
+    return reason
+
+
 @pytest.fixture(params=["speaches", *_get_external_endpoints()])
-def endpoint(request: pytest.FixtureRequest, speaches_server: EndpointConfig) -> EndpointConfig:
+def endpoint(
+    request: pytest.FixtureRequest, speaches_server: EndpointConfig, speaches_chat_model_skip_reason: str | None
+) -> EndpointConfig:
     if request.param == "speaches":
+        if speaches_chat_model_skip_reason is not None:
+            pytest.skip(speaches_chat_model_skip_reason)
         return speaches_server
     return _resolve_endpoint(request.param)

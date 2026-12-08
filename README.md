@@ -36,3 +36,16 @@ TODO
 ### Speech Generation
 
 https://github.com/user-attachments/assets/0021acd9-f480-4bc3-904d-831f54c4d45b
+
+## Continuous Integration
+
+The `test` GitHub Actions workflow is disabled by default because the tests are slow and need secrets. To enable it, set the repository variable `ENABLE_TESTS` to `true` (Settings > Secrets and variables > Actions > Variables).
+
+When enabled, the workflow uses the following secrets:
+
+- `OPENAI_API_KEY`: used as the chat completion backend for the realtime tests.
+- `HF_TOKEN_W_PYANNOTE_GATED_MODEL_ACCESS`: Hugging Face token with access to the gated pyannote models.
+
+Tests that depend on a missing model or a gated model without access are skipped with a warning instead of failing.
+
+To run the tests locally, use `uv run pytest tests/`.
