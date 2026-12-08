@@ -8,7 +8,7 @@ services:
     image: ghcr.io/speaches-ai/speaches:latest-cuda
     build:
       args:
-        BASE_IMAGE: nvidia/cuda:12.9.0-base-ubuntu24.04
+        BASE_IMAGE: nvidia/cuda:13.5.0-base-ubuntu24.04
     volumes:
       - hf-hub-cache:/home/ubuntu/.cache/huggingface/hub
     deploy:
