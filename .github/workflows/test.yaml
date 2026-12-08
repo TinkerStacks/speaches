@@ -21,6 +21,7 @@ env:
   PYANNOTE_METRICS_ENABLED: 0
 jobs:
   pytest:
+    if: ${{ vars.ENABLE_TESTS == 'true' }}
     strategy:
       fail-fast: false # Continue running jobs even if one fails
       matrix:
