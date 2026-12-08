@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=nvidia/cuda:12.6.3-base-ubuntu24.04
+ARG BASE_IMAGE=nvidia/cuda:12.9.0-base-ubuntu24.04
 # hadolint ignore=DL3006
 FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.source="https://github.com/speaches-ai/speaches"
@@ -12,7 +12,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 # "ubuntu" is the default user on ubuntu images with UID=1000. This user is used for two reasons:
 #   1. It's generally a good practice to run containers as non-root users. See https://www.docker.com/blog/understanding-the-docker-user-instruction/
 #   2. Docker Spaces on HuggingFace don't support running containers as root. See https://huggingface.co/docs/hub/en/spaces-sdks-docker#permissions
-# NOTE: the following command was added since nvidia/cuda:12.4.1-base-ubuntu22.04 doesn't have the `ubuntu` user
+# NOTE: the following command is a no-op on images that already have the `ubuntu` user
 RUN useradd --create-home --shell /bin/bash --uid 1000 ubuntu || true
 USER ubuntu
 ENV HOME=/home/ubuntu \
