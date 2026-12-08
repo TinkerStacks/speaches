@@ -8,10 +8,12 @@ on:
     types: [published]
 env:
   REGISTRY: ghcr.io
-  FULL_IMAGE_NAME: ghcr.io/speaches-ai/speaches
 jobs:
   docker:
     runs-on: ubuntu-24.04-4core-x86
+    permissions:
+      contents: read
+      packages: write
     strategy:
       fail-fast: false
       matrix:
@@ -28,6 +30,8 @@ jobs:
             tag-suffix: -cpu
     steps:
       - uses: actions/checkout@v5
+      - name: Set image name from repository
+        run: echo "FULL_IMAGE_NAME=${REGISTRY}/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - id: meta
         uses: docker/metadata-action@v5
         with:
