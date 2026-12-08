@@ -1,0 +1,32 @@
+name: pr-tests
+on:
+  pull_request:
+    branches:
+      - master
+concurrency:
+  group: pr-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+env:
+  DO_NOT_TRACK: 1
+  GRADIO_ANALYTICS_ENABLED: "False"
+  DISABLE_TELEMETRY: 1
+  HF_HUB_DISABLE_TELEMETRY: 1
+  PYANNOTE_METRICS_ENABLED: 0
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          sudo apt-get update -q -q
+          sudo apt-get install --yes ffmpeg
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          activate-environment: true
+      - run: uv python install
+      - run: uv sync
+      - run: uv run pytest -m "not requires_openai and not requires_gated_hf_model" tests/
