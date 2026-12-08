@@ -63,7 +63,7 @@ lint = [
     "ruff>=0.14.4",
 ]
 test = [
-    "anyio>=4.9.0",
+    "anyio>=4.14.2",
     "datamodel-code-generator>=0.81.0",
     "pytest-antilru>=2.0.0",
     "pytest-asyncio>=1.0.0",
