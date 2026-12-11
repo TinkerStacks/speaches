@@ -8,7 +8,7 @@ services:
     image: ghcr.io/speaches-ai/speaches:latest-cpu
     build:
       args:
-        BASE_IMAGE: ubuntu:24.04
+        BASE_IMAGE: ubuntu:26.04
     volumes:
       - hf-hub-cache:/home/ubuntu/.cache/huggingface/hub
 volumes:
