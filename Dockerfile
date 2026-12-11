@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=nvidia/cuda:13.5.0-base-ubuntu24.04
+ARG BASE_IMAGE=nvidia/cuda:13.5.1-base-ubuntu26.04
 # hadolint ignore=DL3006
 FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.source="https://github.com/speaches-ai/speaches"

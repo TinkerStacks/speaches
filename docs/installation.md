@@ -111,7 +111,7 @@ docker compose up --detach
     docker buildx build --tag speaches --platform linux/amd64,linux/arm64 .
 
     # Build image without CUDA support
-    docker build --tag speaches --build-arg BASE_IMAGE=ubuntu:24.04 .
+    docker build --tag speaches --build-arg BASE_IMAGE=ubuntu:26.04 .
     ```
 
 ## Python (requires `uv` package manager)
